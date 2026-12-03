@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.log
+frontend/next-env.d.ts
+backend/data/
+machine-learning/src/__pycache__/

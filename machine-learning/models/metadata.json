@@ -1,0 +1,72 @@
+{
+  "problem": "Predict median house value (USD) for a California census block.",
+  "dataset": "California Housing (Pace & Barry / StatLib), 20640 rows.",
+  "target": "median_house_value",
+  "best_model": "HistGradientBoosting_Tuned",
+  "metrics": {
+    "rmse": 45782.07,
+    "mae": 28942.88,
+    "r2": 0.8401,
+    "mape": 15.37
+  },
+  "residual_std": 45639.35,
+  "baseline_rmse": 114485.64,
+  "feature_names": [
+    "longitude",
+    "latitude",
+    "housing_median_age",
+    "total_rooms",
+    "total_bedrooms",
+    "population",
+    "households",
+    "median_income",
+    "rooms_per_household",
+    "bedrooms_per_room",
+    "population_per_household",
+    "ocean_proximity_<1H OCEAN",
+    "ocean_proximity_INLAND",
+    "ocean_proximity_ISLAND",
+    "ocean_proximity_NEAR BAY",
+    "ocean_proximity_NEAR OCEAN"
+  ],
+  "ocean_categories": [
+    "<1H OCEAN",
+    "INLAND",
+    "ISLAND",
+    "NEAR BAY",
+    "NEAR OCEAN"
+  ],
+  "n_train": 16512,
+  "n_test": 4128,
+  "notes": [
+    "Class imbalance is not applicable: this is a regression task.",
+    "Target is censored at 500001 USD; treat high-end predictions as a lower bound.",
+    "ISLAND has only 5 samples and is high-uncertainty."
+  ],
+  "demo_inputs": [
+    {
+      "label": "Coastal high-income (NEAR BAY)",
+      "longitude": -122.23,
+      "latitude": 37.88,
+      "housing_median_age": 41,
+      "total_rooms": 880,
+      "total_bedrooms": 129,
+      "population": 322,
+      "households": 126,
+      "median_income": 8.3252,
+      "ocean_proximity": "NEAR BAY"
+    },
+    {
+      "label": "Inland lower-income",
+      "longitude": -119.02,
+      "latitude": 35.37,
+      "housing_median_age": 28,
+      "total_rooms": 1800,
+      "total_bedrooms": 380,
+      "population": 1400,
+      "households": 360,
+      "median_income": 2.15,
+      "ocean_proximity": "INLAND"
+    }
+  ]
+}
