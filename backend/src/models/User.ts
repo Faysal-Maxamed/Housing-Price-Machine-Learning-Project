@@ -3,7 +3,7 @@ import { Schema, model, type InferSchemaType } from "mongoose";
 const userSchema = new Schema(
   {
     name: { type: String, required: true, trim: true },
-    email: { type: String, required: true, lowercase: true, trim: true, unique: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
     predictionCount: { type: Number, default: 0 },
     lastPredictedAt: { type: Date },
     lastPredictedPrice: { type: Number },

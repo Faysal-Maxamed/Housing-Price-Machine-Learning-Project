@@ -5,8 +5,15 @@ const cwd = path.join(__dirname, "..", "machine-learning");
 process.env.PORT = process.env.PORT || "9003";
 process.env.FRONTEND_URL = process.env.FRONTEND_URL || "*";
 
+const venvPython =
+  process.platform === "win32"
+    ? path.join(cwd, ".venv", "Scripts", "python.exe")
+    : path.join(cwd, ".venv", "bin", "python");
+
 const candidates =
-  process.platform === "win32" ? ["py", "python", "python3"] : ["python3", "python"];
+  process.platform === "win32"
+    ? [venvPython, "py", "python", "python3"]
+    : [venvPython, "python3", "python"];
 
 function findPython() {
   for (const cmd of candidates) {
