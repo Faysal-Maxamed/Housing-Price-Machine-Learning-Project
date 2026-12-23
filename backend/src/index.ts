@@ -8,7 +8,11 @@ const app = express();
 
 app.use(
   cors({
-    origin: [env.frontendUrl, "http://localhost:3000", "http://127.0.0.1:3000"],
+    origin: [
+      env.frontendUrl,
+      "http://localhost:2009",
+      "http://127.0.0.1:2009",
+    ],
     credentials: true,
   }),
 );
@@ -24,8 +28,8 @@ app.get("/", (_req: Request, res: Response) => {
 
 async function start(): Promise<void> {
   await connectDatabase();
-  app.listen(env.port, () => {
-    console.log(`Express listening on http://localhost:${env.port}`);
+  app.listen(env.port, "0.0.0.0", () => {
+    console.log(`Express listening on http://0.0.0.0:${env.port}`);
   });
 }
 

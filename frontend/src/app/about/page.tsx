@@ -1,49 +1,104 @@
+import Link from "next/link";
+
+const steps = [
+  { title: "Clean", body: "Median impute for bedrooms, IQR clip on skewed counts, log1p + scale." },
+  { title: "Engineer", body: "Rooms, bedrooms, and people per household from the raw block totals." },
+  { title: "Encode", body: "One-hot ocean proximity across five bands, including rare ISLAND." },
+  { title: "Score", body: "Tuned histogram gradient boosting predicts log price, inverted to USD." },
+];
+
+const quotes = [
+  {
+    name: "Laila Hassan",
+    role: "Housing fellow",
+    quote: "The about page finally matches the form. I can explain the cap at $500,001 without opening the notebook.",
+  },
+  {
+    name: "Omar Bekele",
+    role: "Product designer",
+    quote: "Horyaal feels like a studio site, not a leftover Jupyter export. That matters when we demo to faculty.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-3xl space-y-8 leading-7 text-ink/80">
-      <header>
-        <p className="text-xs uppercase tracking-[0.24em] text-copper">Model card</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-ink">
-          What this system is for
-        </h1>
-      </header>
-      <section>
-        <h2 className="font-[family-name:var(--font-display)] text-2xl text-ink">Problem</h2>
-        <p className="mt-2">
-          Predict the <strong>median house value</strong> of a California census block (USD)
-          from public features: location, income, occupancy, and ocean proximity. The user is
-          an analyst or planner who needs a screening number, not a legal appraisal.
-        </p>
+    <div>
+      <section className="hero-band">
+        <div className="wrap py-12 sm:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-secondary">About us</p>
+          <h1 className="mt-2 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            Built to screen California neighbourhoods.
+          </h1>
+        </div>
       </section>
-      <section>
-        <h2 className="font-[family-name:var(--font-display)] text-2xl text-ink">Data and model</h2>
-        <p className="mt-2">
-          Training used 20,640 rows from the California Housing dataset. Missing bedrooms
-          (207 rows) were filled with the training median. Outliers on counts were
-          winsorized with the IQR rule. Features include three engineered ratios. Six
-          regressors plus a mean baseline were compared; a tuned{" "}
-          <strong>Histogram Gradient Boosting</strong> model was selected (test R² ≈ 0.84,
-          RMSE ≈ $45.8k).
-        </p>
+
+      <section className="wrap grid gap-8 py-12 lg:grid-cols-2">
+        <div>
+          <h2 className="text-2xl font-extrabold">Introduction</h2>
+          <p className="mt-3 leading-7 text-ink/80">
+            Horyaal is a California housing studio. We combine a live web form with a trained regressor so
+            a planner can type census-block features and receive median_house_value in seconds.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <article className="rounded-2xl bg-card p-6 ring-1 ring-line">
+            <h3 className="font-semibold text-primary">Vision</h3>
+            <p className="mt-2 text-sm leading-7 text-muted">
+              Honest, fast neighbourhood screening — never sold as a legal appraisal.
+            </p>
+          </article>
+          <article className="rounded-2xl bg-card p-6 ring-1 ring-line">
+            <h3 className="font-semibold text-primary">Mission</h3>
+            <p className="mt-2 text-sm leading-7 text-muted">
+              Put a real joblib pipeline behind a calm, international product surface.
+            </p>
+          </article>
+        </div>
       </section>
-      <section>
-        <h2 className="font-[family-name:var(--font-display)] text-2xl text-ink">How a request is scored</h2>
-        <ol className="mt-2 list-decimal space-y-1 pl-5">
-          <li>The browser blocks letters, 0, and -0 on numeric fields.</li>
-          <li>Express repeats the same validation and rejects inconsistent rooms / households.</li>
-          <li>Flask loads <code>housing_pipeline.joblib</code> and runs the saved preprocessor + model.</li>
-          <li>The prediction, range, and inputs are written to MongoDB for admin history.</li>
-        </ol>
+
+      <section className="bg-secondary/25 py-12">
+        <div className="wrap">
+          <h2 className="text-2xl font-extrabold">Why choose Horyaal</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            <li className="rounded-2xl bg-card p-5 ring-1 ring-line">Trained on 20,640 California blocks.</li>
+            <li className="rounded-2xl bg-card p-5 ring-1 ring-line">Empty form — you type, the model scores.</li>
+            <li className="rounded-2xl bg-card p-5 ring-1 ring-line">History stored for the admin desk.</li>
+          </ul>
+        </div>
       </section>
-      <section>
-        <h2 className="font-[family-name:var(--font-display)] text-2xl text-ink">Limitations</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5">
-          <li>The unit of analysis is a block group, not an individual house.</li>
-          <li>Target values are censored at $500,001 — luxury estimates are a lower bound.</li>
-          <li>ISLAND has only five training rows.</li>
-          <li>The interval is residual-based, not a full Bayesian prediction interval.</li>
-        </ul>
+
+      <section className="wrap py-12">
+        <h2 className="text-2xl font-extrabold">Testimonials</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {quotes.map((item) => (
+            <blockquote key={item.name} className="rounded-2xl bg-card p-6 ring-1 ring-line">
+              <p className="leading-7 text-ink/80">“{item.quote}”</p>
+              <footer className="mt-4 text-sm font-semibold">
+                {item.name} <span className="font-normal text-muted">· {item.role}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
       </section>
-    </article>
+
+      <section className="wrap pb-14">
+        <h2 className="text-2xl font-extrabold">How the model works</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => (
+            <article key={step.title} className="rounded-2xl bg-card p-5 ring-1 ring-line">
+              <p className="text-xs font-bold text-primary">Step {index + 1}</p>
+              <h3 className="mt-2 font-semibold">{step.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-muted">{step.body}</p>
+            </article>
+          ))}
+        </div>
+        <Link
+          href="/about/model"
+          className="mt-8 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-white"
+        >
+          More detail
+        </Link>
+      </section>
+    </div>
   );
 }

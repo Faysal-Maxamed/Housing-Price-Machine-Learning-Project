@@ -10,13 +10,21 @@ Training lives in **one notebook**. Flask only loads the saved `.joblib` files.
 | `models/preprocessor.joblib` | Cleaner / scaler / encoder |
 | `models/best_model.joblib` | Tuned regressor |
 | `models/housing_pipeline.joblib` | Combined pipeline |
-| `app.py` | Flask API on port **5000** |
+| `app.py` | Flask API on port **9003** |
 
 ## Serve
 
+From the project root (starts machine + backend + frontend together):
+
 ```bash
-cd machine-learning
-python app.py
+npm start
 ```
 
-Frontend calls `http://127.0.0.1:5000/predict` through `frontend/src/lib/api.js` (axios).
+Or Flask only:
+
+```bash
+cd machine-learning
+py app.py
+```
+
+The Next.js app proxies `POST /api/ml/predict` to Flask on port 9003.

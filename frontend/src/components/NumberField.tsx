@@ -7,6 +7,7 @@ type NumberFieldProps = {
   id: string;
   label: string;
   hint?: string;
+  explain?: string;
   value: string;
   error?: string;
   allowNegative?: boolean;
@@ -17,6 +18,7 @@ export function NumberField({
   id,
   label,
   hint,
+  explain,
   value,
   error,
   allowNegative = false,
@@ -57,17 +59,20 @@ export function NumberField({
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={onKeyDown}
         onPaste={onPaste}
-        className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-[15px] outline-none transition ${
+        className={`w-full rounded-xl border bg-paper px-3.5 py-2.5 text-[15px] text-ink outline-none transition ${
           error
             ? "border-rose-400 ring-2 ring-rose-100"
-            : "border-[rgba(18,36,31,0.12)] focus:border-forest focus:ring-2 focus:ring-forest/15"
+            : "border-line focus:border-primary focus:ring-2 focus:ring-primary/15"
         }`}
       />
       {error ? (
         <span className="mt-1 block text-xs text-rose-700">{error}</span>
-      ) : hint ? (
-        <span className="mt-1 block text-xs text-ink/50">{hint}</span>
-      ) : null}
+      ) : (
+        <>
+          {hint ? <span className="mt-1 block text-xs text-muted">{hint}</span> : null}
+          {explain ? <span className="mt-1 block text-xs leading-5 text-ink/70">{explain}</span> : null}
+        </>
+      )}
     </label>
   );
 }

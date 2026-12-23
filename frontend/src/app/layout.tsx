@@ -1,32 +1,35 @@
 import type { Metadata } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
-const display = Fraunces({
-  variable: "--font-display",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-});
-
-const body = Outfit({
-  variable: "--font-body",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
-  title: "House Predictor | California Housing",
-  description:
-    "Estimate California census-block median house value with a trained machine-learning model.",
+  title: "Horyaal | Predict your perfect house",
+  description: "California neighbourhood median house value, scored by a trained machine-learning model.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col text-ink">
-        <Header />
-        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 py-10">{children}</main>
-        <Footer />
+    <html
+      lang="en"
+      className={`${montserrat.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body className={`${montserrat.className} flex min-h-full flex-col bg-paper text-ink`}>
+        <ThemeProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

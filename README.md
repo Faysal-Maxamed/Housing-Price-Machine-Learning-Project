@@ -13,53 +13,41 @@ frontend/           Next.js form, about page, admin history
 
 ## What judges should see
 
-1. Two live inputs: **Demo 1 coastal** and **Demo 2 inland** on the home form.
+1. Empty home form — the user types the census-block features, then submits.
 2. A real `joblib` model behind Flask — not a mock number.
 3. Validation: letters, `0`, and `-0` are rejected on numeric fields.
 4. Admin page lists every successful submit from MongoDB.
 
 Selected model (held-out test): **HistGradientBoosting (tuned)** · RMSE ≈ **$45,782** · MAE ≈ **$28,943** · **R² 0.84**.
 
-## Run locally (three terminals)
+## Run (one command)
 
-### 0. MongoDB (recommended)
+Ports: frontend **2009** · backend **9002** · machine **9003**.  
+The browser only talks to the frontend. Next.js proxies Flask (`/api/ml/predict`) and Express (`/api/backend/*`) on the same host, so a VPS works without extra public URLs.
+
+```bash
+npm run install:all
+cd machine-learning && py -m pip install -r requirements.txt && cd ..
+npm run build
+npm start
+```
+
+Open `http://localhost:2009` (or `http://YOUR_VPS_IP:2009`).
+
+Development (still one process, hot reload on frontend/backend):
+
+```bash
+npm run install:all
+npm run dev
+```
+
+If MongoDB is not installed, history is saved to `backend/data/predictions.json`. Optional:
 
 ```bash
 docker compose up -d mongo
 ```
 
-If MongoDB is not installed, the backend still saves history to `backend/data/predictions.json` so the admin page works for the demo.
-
-### 1. Machine learning API (Flask, port 5000)
-
-```bash
-cd machine-learning
-pip install -r requirements.txt
-python app.py
-```
-
-The Next.js form calls Flask with axios (`frontend/src/lib/api.js`).
-
-### 2. Backend (Express, port 4000) — admin history / users
-
-```bash
-cd backend
-copy .env.example .env       # PowerShell: Copy-Item .env.example .env
-npm install
-npm run dev
-```
-
-Admin login (no registration): email `admin` · password `admin`.
-
-### 3. Frontend (Next.js, port 3000)
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000`.
+Admin login: email `admin` · password `admin`.
 
 ## Submission files (ML track)
 

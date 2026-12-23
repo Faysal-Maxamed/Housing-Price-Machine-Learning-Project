@@ -4,7 +4,7 @@ import { OCEAN_OPTIONS } from "./types";
 type Bound = { min: number; max: number; allowNegative: boolean; integer?: boolean };
 
 export const FIELD_BOUNDS: Record<
-  keyof Omit<HousingInput, "ocean_proximity" | "name" | "email">,
+  keyof Omit<HousingInput, "ocean_proximity">,
   Bound
 > = {
   longitude: { min: -124.35, max: -114.13, allowNegative: true },
@@ -71,18 +71,6 @@ export function validateForm(values: HousingFormValues): {
     parsed[key] = value;
   });
 
-  if (!values.name.trim() || values.name.trim().length < 2) {
-    errors.name = "Enter your name (at least 2 characters).";
-  }
-  const email = values.email.trim().toLowerCase();
-  if (!email) {
-    errors.email = "Enter your email.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = "Enter a valid email address.";
-  } else if (email === "admin") {
-    errors.email = "That email is reserved for the admin account.";
-  }
-
   if (!values.ocean_proximity) {
     errors.ocean_proximity = "Choose an ocean proximity band.";
   } else if (!OCEAN_OPTIONS.includes(values.ocean_proximity as OceanProximity)) {
@@ -103,8 +91,6 @@ export function validateForm(values: HousingFormValues): {
     errors,
     list,
     value: {
-      name: values.name.trim(),
-      email: values.email.trim().toLowerCase(),
       ...parsed,
       ocean_proximity: values.ocean_proximity as OceanProximity,
     },

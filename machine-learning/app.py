@@ -3,6 +3,7 @@ from flask_cors import CORS
 import joblib
 import json
 import math
+import os
 import sys
 import types
 from pathlib import Path
@@ -148,7 +149,8 @@ preprocessor = None
 metadata = {}
 
 app = Flask(__name__)
-CORS(app)
+_frontend = os.environ.get("FRONTEND_URL", "*")
+CORS(app, origins=[item.strip() for item in _frontend.split(",")] if _frontend != "*" else "*")
 
 
 def load_artifacts():
@@ -158,16 +160,6 @@ def load_artifacts():
     model = joblib.load(MODELS / "best_model.joblib")
     preprocessor = joblib.load(MODELS / "preprocessor.joblib")
     metadata = json.loads((MODELS / "metadata.json").read_text(encoding="utf-8"))
-
-
-def price_category(price):
-    if price < 120_000:
-        return "Lower-cost area"
-    if price < 220_000:
-        return "Mid-range area"
-    if price < 350_000:
-        return "Upper mid-range area"
-    return "High-value area"
 
 
 @app.route("/")
@@ -198,31 +190,13 @@ def predict():
         predicted = float(model.predict(X)[0])
         predicted = max(14999.0, min(predicted, 500001.0))
 
-        residual_std = float(metadata.get("residual_std") or 60000)
-        metrics = metadata.get("metrics") or {}
-
-        return jsonify(
-            {
-                "predicted_price": round(predicted, 2),
-                "currency": "USD",
-                "lower_bound": round(max(14999.0, predicted - 1.96 * residual_std), 2),
-                "upper_bound": round(min(500001.0, predicted + 1.96 * residual_std), 2),
-                "category": price_category(predicted),
-                "unit": "median house value for a census block group",
-                "confidence_note": (
-                    "The interval is mean ± 1.96 × residual standard deviation "
-                    "on the held-out test set. It is not a legal appraisal."
-                ),
-                "model_name": metadata.get("best_model"),
-                "r2": metrics.get("r2"),
-                "rmse": metrics.get("rmse"),
-                "mae": metrics.get("mae"),
-            }
-        )
+        return jsonify({"median_house_value": round(predicted, 2)})
     except Exception as e:
         return jsonify({"error": str(e)}), 400
 
 
 if __name__ == "__main__":
     load_artifacts()
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", "9003"))
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host="0.0.0.0", port=port, debug=debug)

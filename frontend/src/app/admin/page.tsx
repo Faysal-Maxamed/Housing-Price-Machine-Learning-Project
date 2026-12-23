@@ -108,7 +108,7 @@ export default function AdminPage() {
     return (
       <form
         onSubmit={onLogin}
-        className="mx-auto w-full max-w-md rounded-3xl bg-white p-8 shadow-[0_18px_50px_rgba(18,36,31,0.08)]"
+        className="mx-auto my-12 w-full max-w-md rounded-3xl bg-card p-8 shadow-[0_18px_50px_rgba(18,36,31,0.08)] ring-1 ring-line"
       >
         <h1 className="font-[family-name:var(--font-display)] text-3xl">Admin login</h1>
         <p className="mt-2 text-sm text-ink/60">
@@ -145,7 +145,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 px-5 py-12">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-copper">Administrator</p>
@@ -169,7 +169,7 @@ export default function AdminPage() {
             type="button"
             onClick={() => setTab(id)}
             className={`rounded-full px-4 py-2 text-sm ${
-              tab === id ? "bg-ink text-paper" : "bg-white text-ink/70"
+              tab === id ? "bg-ink text-paper" : "bg-card text-ink/70"
             }`}
           >
             {label}
@@ -192,12 +192,12 @@ export default function AdminPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name, email, or ocean band"
-              className="min-w-56 flex-1 rounded-xl border border-ink/15 bg-white px-3.5 py-2.5"
+              className="min-w-56 flex-1 rounded-xl border border-ink/15 bg-card px-3.5 py-2.5"
             />
             <select
               value={ocean}
               onChange={(event) => setOcean(event.target.value)}
-              className="rounded-xl border border-ink/15 bg-white px-3 py-2.5"
+              className="rounded-xl border border-ink/15 bg-card px-3 py-2.5"
             >
               <option value="ALL">All ocean bands</option>
               {OCEAN_OPTIONS.map((option) => (
@@ -217,7 +217,7 @@ export default function AdminPage() {
               Export CSV
             </button>
           </div>
-          <div className="overflow-x-auto rounded-2xl bg-white shadow-sm">
+          <div className="overflow-x-auto rounded-2xl bg-card shadow-sm">
             <table className="min-w-full text-left text-sm">
               <thead className="bg-ink text-paper">
                 <tr>
@@ -279,7 +279,7 @@ export default function AdminPage() {
       ) : null}
 
       {tab === "users" ? (
-        <section className="overflow-x-auto rounded-2xl bg-white shadow-sm">
+        <section className="overflow-x-auto rounded-2xl bg-card shadow-sm">
           <table className="min-w-full text-left text-sm">
             <thead className="bg-ink text-paper">
               <tr>
@@ -294,7 +294,7 @@ export default function AdminPage() {
               {users.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="px-4 py-10 text-center text-ink/50">
-                    No users yet. A person appears here after they submit the form with name and email.
+                    No users yet. A row appears here after someone submits a prediction.
                   </td>
                 </tr>
               ) : (
@@ -318,7 +318,7 @@ export default function AdminPage() {
       ) : null}
 
       {tab === "profile" && profile ? (
-        <section className="max-w-lg rounded-3xl bg-white p-8 shadow-sm">
+        <section className="max-w-lg rounded-3xl bg-card p-8 shadow-sm">
           <p className="text-xs uppercase tracking-[0.2em] text-copper">Signed in as</p>
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl">{profile.name}</h2>
           <dl className="mt-6 space-y-3 text-sm">
@@ -340,7 +340,7 @@ export default function AdminPage() {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-white px-4 py-4 shadow-sm">
+    <div className="rounded-2xl bg-card px-4 py-4 shadow-sm">
       <p className="text-xs uppercase tracking-[0.16em] text-ink/45">{label}</p>
       <p className="mt-1 font-[family-name:var(--font-display)] text-2xl">{value}</p>
     </div>

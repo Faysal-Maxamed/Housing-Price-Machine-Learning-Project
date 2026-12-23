@@ -1,46 +1,47 @@
 import type { Request, Response } from "express";
 import { isMongoReady, savePrediction } from "../store/predictionStore.js";
 import { validateHousingPayload } from "../utils/validateHousing.js";
-import { validateSubmitter } from "../utils/validateSubmitter.js";
+
+function readMedianHouseValue(prediction: unknown): number | null {
+  if (!prediction || typeof prediction !== "object") return null;
+  const source = prediction as Record<string, unknown>;
+  const raw = source.median_house_value ?? source.predicted_price;
+  return typeof raw === "number" && Number.isFinite(raw) ? raw : null;
+}
 
 export async function createPrediction(req: Request, res: Response): Promise<void> {
-  const submitter = validateSubmitter(req.body);
   const checked = validateHousingPayload(req.body);
-  const errors = [...submitter.errors, ...checked.errors];
-  if (!submitter.value || !checked.value) {
-    res.status(422).json({ ok: false, errors });
+  if (!checked.value) {
+    res.status(422).json({ ok: false, errors: checked.errors });
     return;
   }
 
-  const prediction = req.body?.prediction;
-  if (!prediction || typeof prediction.predicted_price !== "number") {
+  const medianHouseValue = readMedianHouseValue(req.body?.prediction);
+  if (medianHouseValue === null) {
     res.status(422).json({
       ok: false,
-      errors: ["prediction.predicted_price from Flask is required."],
+      errors: ["prediction.median_house_value from Flask is required."],
     });
     return;
   }
 
   const saved = await savePrediction({
-    userName: submitter.value.name,
-    userEmail: submitter.value.email,
+    userName: "Anonymous",
+    userEmail: "anonymous@local",
     ...checked.value,
-    predictedPrice: prediction.predicted_price,
-    lowerBound: prediction.lower_bound ?? prediction.predicted_price,
-    upperBound: prediction.upper_bound ?? prediction.predicted_price,
-    category: prediction.category ?? "Unknown",
-    currency: prediction.currency ?? "USD",
-    modelName: prediction.model_name ?? "housing-model",
-    modelR2: prediction.r2,
-    modelRmse: prediction.rmse,
-    confidenceNote: prediction.confidence_note,
+    predictedPrice: medianHouseValue,
+    lowerBound: medianHouseValue,
+    upperBound: medianHouseValue,
+    category: "median_house_value",
+    currency: "USD",
+    modelName: "housing-model",
   });
 
   res.status(201).json({
     ok: true,
     id: saved.id,
     input: checked.value,
-    prediction,
+    prediction: { median_house_value: medianHouseValue },
     createdAt: saved.createdAt,
   });
 }

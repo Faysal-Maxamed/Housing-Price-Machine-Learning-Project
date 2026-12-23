@@ -1,6 +1,21 @@
 import type { AppUser, HistoryItem, HousingInput, PredictionResult } from "./types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api/backend";
+
+export async function predictHousing(
+  input: HousingInput,
+): Promise<{ median_house_value?: number; error?: string }> {
+  const response = await fetch("/api/ml/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  const data = (await response.json()) as { median_house_value?: number; error?: string };
+  if (!response.ok) {
+    throw new Error(data.error ?? `Prediction failed (${response.status})`);
+  }
+  return data;
+}
 
 async function readJson<T>(response: Response): Promise<T> {
   const data = (await response.json()) as T & { errors?: string[] };
